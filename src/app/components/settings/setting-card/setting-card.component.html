@@ -1,0 +1,20 @@
+<!-- Tarjeta reutilizable para opciones de configuración -->
+<mat-card class="w-full rounded-2xl shadow-md border border-gray-200 bg-white">
+  <mat-card-header>
+    <mat-card-title class="text-xl font-bold text-slate-800">
+      {{ title }}
+    </mat-card-title>
+  </mat-card-header>
+
+  <mat-card-content>
+    <p class="text-gray-600 mt-3">
+      {{ description }}
+    </p>
+  </mat-card-content>
+
+  <mat-card-actions align="end">
+    <button mat-raised-button color="primary" (click)="sendAction()">
+      {{ buttonText }}
+    </button>
+  </mat-card-actions>
+</mat-card>

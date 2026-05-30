@@ -1,0 +1,16 @@
+<!-- Opción para activar o desactivar notificaciones -->
+<div class="bg-white rounded-2xl shadow-md border border-gray-200 p-6 flex items-center justify-between">
+  <div>
+    <h3 class="text-xl font-bold text-slate-800">
+      {{ title }}
+    </h3>
+
+    <p class="text-gray-600 mt-2">
+      {{ description }}
+    </p>
+  </div>
+
+  <mat-slide-toggle [checked]="enabled" (change)="changeStatus()">
+    {{ enabled ? 'Activado' : 'Desactivado' }}
+  </mat-slide-toggle>
+</div>

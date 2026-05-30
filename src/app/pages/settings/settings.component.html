@@ -1,0 +1,54 @@
+<!-- Página Settings del proyecto Library Backlog -->
+<section class="min-h-screen bg-slate-100 p-6">
+  <div class="max-w-6xl mx-auto">
+
+    <!-- Encabezado de la página -->
+    <div class="mb-8">
+      <h1 class="text-4xl font-bold text-slate-900">
+        Settings
+      </h1>
+
+      <p class="text-gray-600 mt-2">
+        Administra las preferencias principales del proyecto Library Backlog.
+      </p>
+    </div>
+
+    <!-- Mensaje generado por Outputs de los componentes hijos -->
+    <div class="bg-blue-100 border border-blue-300 text-blue-800 rounded-xl p-4 mb-6">
+      {{ message }}
+    </div>
+
+    <!-- Componente hijo con Output para guardar perfil -->
+    <app-profile-settings
+      (profileSaved)="showMessage($event)">
+    </app-profile-settings>
+
+    <!-- Componentes reutilizables usando Inputs y Outputs -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+      <app-setting-card
+        title="Privacidad"
+        description="Configura quién puede visualizar tu información dentro de la plataforma."
+        buttonText="Actualizar privacidad"
+        (actionClick)="showMessage('Se actualizó la sección de privacidad.')">
+      </app-setting-card>
+
+      <app-setting-card
+        title="Apariencia"
+        description="Personaliza la vista general de la aplicación y sus elementos visuales."
+        buttonText="Guardar apariencia"
+        (actionClick)="showMessage('Se guardaron los cambios de apariencia.')">
+      </app-setting-card>
+    </div>
+
+    <!-- Componente de notificaciones con Input y Output -->
+    <div class="mt-6">
+      <app-notification-settings
+        title="Notificaciones del sistema"
+        description="Activa o desactiva las notificaciones relacionadas con tu backlog."
+        [enabled]="true"
+        (statusChanged)="showNotificationStatus($event)">
+      </app-notification-settings>
+    </div>
+
+  </div>
+</section>
